@@ -260,11 +260,20 @@
       top: 8px;
       right: 8px;
     }
-    .tip {
-      margin: 12px 0 0;
+    pre.cmd-block code {
+      display: block;
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+    }
+    .tips {
+      margin: 14px 0 0;
+      padding-left: 18px;
       font-size: 0.83rem;
       color: var(--muted);
     }
+    .tips li { margin-bottom: 4px; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       background: var(--code-bg);
@@ -387,6 +396,7 @@
 
       <div id="panelClean">
         <ol class="steps">
+          <li data-i18n-html="step0">Download the <strong>ROM zip</strong> and all <strong>5 Fastboot images</strong> (<code>boot.img</code>, <code>init_boot.img</code>, <code>vendor_boot.img</code>, <code>dtbo.img</code>, <code>recovery.img</code>) into the same folder on your PC.</li>
           <li data-i18n-html="step1">Unlock bootloader and reboot to Fastboot (<code>adb reboot bootloader</code>).</li>
           <li>
             <span data-i18n="step2">Flash the 5 fastboot images and reboot to Recovery:</span>
@@ -408,15 +418,19 @@ fastboot reboot recovery</code></pre>
 
       <div id="panelUpdate" style="display:none;">
         <ol class="steps">
-          <li data-i18n-html="upd1"><strong>OTA (Recommended)</strong>: Open <strong>Settings → System → System update</strong> to install directly without wiping data.</li>
+          <li data-i18n-html="upd1"><strong>OTA (Recommended)</strong>: No manual download needed — open <strong>Settings → System → System update</strong> to upgrade without wiping data.</li>
           <li>
-            <span data-i18n-html="upd2"><strong>Manual Sideload</strong>: Reboot to Recovery → <strong>Apply update → Apply from ADB</strong> (no wipe needed):</span>
+            <span data-i18n-html="upd2"><strong>Manual Sideload</strong>: Download only the latest <strong>ROM zip</strong>, reboot to Recovery → <strong>Apply update → Apply from ADB</strong> (no wipe needed):</span>
             <pre class="cmd-block"><button class="copy-btn" data-i18n="copy" onclick="copyText(this.nextElementSibling.textContent, this)">Copy</button><code id="cmdSideload2">adb sideload PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</code></pre>
           </li>
         </ol>
       </div>
 
-      <p class="tip" data-i18n-html="tipText">Note: Avoid third-party ZRAM/Swap modules (native Android 17 <code>mmd</code> is enabled). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.</p>
+      <ul class="tips">
+        <li data-i18n-html="tipSwap">Do not install third-party ZRAM/Swap modules (Android 17 native <code>mmd</code> is enabled).</li>
+        <li data-i18n-html="tipFreezer">Avoid third-party tombstone/freezer modules unless strictly needed (Android 17 native <code>cgroup v2</code> Freezer + per-app background restriction works out of the box).</li>
+        <li data-i18n-html="tipRoot">For Root modules, install <strong>BakaSU Manager</strong> and use the <strong>NoMount</strong> metamodule from Extras (mountless VFS). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.</li>
+      </ul>
     </section>
 
     <section class="card">
@@ -451,14 +465,17 @@ fastboot reboot recovery</code></pre>
         guideTitle: "Install Guide",
         tabClean: "Clean Flash",
         tabUpdate: "Update",
+        step0: "Download the <strong>ROM zip</strong> and all <strong>5 Fastboot images</strong> (<code>boot.img</code>, <code>init_boot.img</code>, <code>vendor_boot.img</code>, <code>dtbo.img</code>, <code>recovery.img</code>) into the same folder on your PC.",
         step1: "Unlock bootloader and reboot to Fastboot (<code>adb reboot bootloader</code>).",
         step2: "Flash the 5 fastboot images and reboot to Recovery:",
         step3: "In Recovery: <strong>Factory reset → Format data/factory reset</strong>.",
         step4: "In Recovery: <strong>Apply update → Apply from ADB</strong>, then sideload the ROM:",
         step5: "Select <strong>Reboot system now</strong>.",
-        upd1: "<strong>OTA (Recommended)</strong>: Open <strong>Settings → System → System update</strong> to install directly without wiping data.",
-        upd2: "<strong>Manual Sideload</strong>: Reboot to Recovery → <strong>Apply update → Apply from ADB</strong> (no wipe needed):",
-        tipText: "Note: Avoid third-party ZRAM/Swap modules (native Android 17 <code>mmd</code> is enabled). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.",
+        upd1: "<strong>OTA (Recommended)</strong>: No manual download needed — open <strong>Settings → System → System update</strong> to upgrade without wiping data.",
+        upd2: "<strong>Manual Sideload</strong>: Download only the latest <strong>ROM zip</strong>, reboot to Recovery → <strong>Apply update → Apply from ADB</strong> (no wipe needed):",
+        tipSwap: "Do not install third-party ZRAM/Swap modules (Android 17 native <code>mmd</code> is enabled).",
+        tipFreezer: "Avoid third-party tombstone/freezer modules unless strictly needed (Android 17 native <code>cgroup v2</code> Freezer + per-app background restriction works out of the box).",
+        tipRoot: "For Root modules, install <strong>BakaSU Manager</strong> and use the <strong>NoMount</strong> metamodule from Extras (mountless VFS). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.",
         notesTitle: "Release Notes"
       },
       zh: {
@@ -477,14 +494,17 @@ fastboot reboot recovery</code></pre>
         guideTitle: "刷入教程",
         tabClean: "首次刷入",
         tabUpdate: "覆盖升级",
+        step0: "下载上方的 <strong>ROM 完整包（.zip）</strong> 与全部 <strong>5 个 Fastboot 底包</strong>（<code>boot.img</code>、<code>init_boot.img</code>、<code>vendor_boot.img</code>、<code>dtbo.img</code>、<code>recovery.img</code>），放在电脑同一目录。",
         step1: "解锁 Bootloader 并进入 Fastboot（<code>adb reboot bootloader</code>）。",
         step2: "刷入 5 个底包镜像并重启进 Recovery：",
         step3: "在 Recovery 中选择 <strong>Factory reset → Format data/factory reset</strong> 格式化数据。",
         step4: "选择 <strong>Apply update → Apply from ADB</strong>，电脑端线刷 ROM：",
         step5: "刷完后选择 <strong>Reboot system now</strong> 开机。",
-        upd1: "<strong>在线 OTA（推荐）</strong>：直接在「<strong>设置 → 系统 → 系统更新</strong>」中免清数据升级。",
-        upd2: "<strong>手动卡刷</strong>：进 Recovery → <strong>Apply update → Apply from ADB</strong>（无需清数据）：",
-        tipText: "提示：请勿安装第三方 ZRAM/Swap 模块（已启用原生 <code>mmd</code>）；如需使用 Scene/Uperf 全局调度，可设 <code>persist.vendor.powerhal.disable=1</code> 后重启。",
+        upd1: "<strong>在线 OTA（推荐）</strong>：无需手动下载任何文件，直接在「<strong>设置 → 系统 → 系统更新</strong>」中免清数据升级。",
+        upd2: "<strong>手动卡刷</strong>：只需下载最新的 <strong>ROM 完整包（.zip）</strong>，进 Recovery → <strong>Apply update → Apply from ADB</strong>（无需清数据）：",
+        tipSwap: "请勿安装第三方 ZRAM/Swap 模块（系统已启用 Android 17 原生 <code>mmd</code>）。",
+        tipFreezer: "非必要不安装第三方墓碑模块（Android 17 原生 <code>cgroup v2</code> Freezer 配合应用电池后台限制即可）。",
+        tipRoot: "如需刷入 Root 模块，建议安装配套文件中的 <strong>BakaSU Manager</strong> 并推荐使用 <strong>NoMount</strong> 元模块（无挂载 VFS，更隐蔽）；如需使用 Scene/Uperf 全局调度，可设 <code>persist.vendor.powerhal.disable=1</code> 后重启。",
         notesTitle: "更新日志"
       }
     };
