@@ -24,8 +24,8 @@
 ### Matching Companion Downloads (Cloudflare R2 CDN)
 - **Download Portal**: https://pixelos.929652.xyz/
 - **Fastboot Images & SHA256SUMS**: `https://pixelos.929652.xyz/ktm/images/` (`boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `recovery.img`, `SHA256SUMS.txt`)
-- **BakaSU Manager (APK v2 verified, matching `ee6f4c6d`)**: https://pixelos.929652.xyz/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk
-- **NoMount Metamodule (same-commit `d18aecb`, arm64)**: https://pixelos.929652.xyz/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip
+- **BakaSU Manager (`ee6f4c6d`, APK v2 verified)**: https://pixelos.929652.xyz/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk
+- **NoMount Metamodule (`d18aecb`, arm64)**: https://pixelos.929652.xyz/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip
 
 ---
 
