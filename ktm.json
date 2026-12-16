@@ -8,7 +8,7 @@
                 "os_sdk_level": 37,
                 "sha256": "26ded5e7637ed4839d6f95538584bddabf17adc376442bfedc1df2e5b480483b",
                 "size": 3990007152,
-                "url": "https://929652.xyz/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip",
+                "url": "https://pixelos.929652.xyz/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip",
                 "ota_property_files": "payload_metadata.bin:4921:164261,payload.bin:4921:3989998807,payload_properties.txt:3990003786:156,apex_info.pb:2300:1542,care_map.pb:3889:985,metadata:69:691,metadata.pb:828:1424"
             }
         ],

@@ -22,9 +22,10 @@
 - **Third-party schedulers**: `fas-rs` works out of the box. If you insist on using Scene global scheduler / Uperf, run `su -c 'setprop persist.vendor.powerhal.disable 1'` and reboot so `libperfmgr` yields cleanly while keeping DT2W.
 
 ### Matching Companion Downloads (Cloudflare R2 CDN)
-- **Fastboot Images & SHA256SUMS**: `https://929652.xyz/ktm/images/` (`boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `recovery.img`, `SHA256SUMS.txt`)
-- **BakaSU Manager (APK v2 verified, matching `ee6f4c6d`)**: https://929652.xyz/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk
-- **NoMount Metamodule (same-commit `d18aecb`, arm64)**: https://929652.xyz/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip
+- **Download Portal**: https://pixelos.929652.xyz/
+- **Fastboot Images & SHA256SUMS**: `https://pixelos.929652.xyz/ktm/images/` (`boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `recovery.img`, `SHA256SUMS.txt`)
+- **BakaSU Manager (APK v2 verified, matching `ee6f4c6d`)**: https://pixelos.929652.xyz/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk
+- **NoMount Metamodule (same-commit `d18aecb`, arm64)**: https://pixelos.929652.xyz/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip
 
 ---
 
