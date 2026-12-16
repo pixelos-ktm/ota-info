@@ -427,6 +427,7 @@ fastboot reboot recovery</code></pre>
       </div>
 
       <ul class="tips">
+        <li data-i18n-html="tipArb"><strong>Firmware &amp; ARB notice</strong>: This ROM bundles ColorOS <code>16.0.10.500(CN01)</code> firmware with <code>xbl_config</code> <code>ARB = 1</code>. Flashing on an older <code>ARB = 0</code> device will permanently trigger ARB 1 (no downgrade to older ARB 0 firmware); devices already on <code>ARB = 1</code> are unaffected.</li>
         <li data-i18n-html="tipSwap">Do not install third-party ZRAM/Swap modules (Android 17 native <code>mmd</code> is enabled).</li>
         <li data-i18n-html="tipFreezer">Avoid third-party tombstone/freezer modules unless strictly needed (Android 17 native <code>cgroup v2</code> Freezer + per-app background restriction works out of the box).</li>
         <li data-i18n-html="tipRoot">For Root modules, install <strong>BakaSU Manager</strong> and use the <strong>NoMount</strong> metamodule from Extras (mountless VFS). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.</li>
@@ -473,6 +474,7 @@ fastboot reboot recovery</code></pre>
         step5: "Select <strong>Reboot system now</strong>.",
         upd1: "<strong>OTA (Recommended)</strong>: No manual download needed — open <strong>Settings → System → System update</strong> to upgrade without wiping data.",
         upd2: "<strong>Manual Sideload</strong>: Download only the latest <strong>ROM zip</strong>, reboot to Recovery → <strong>Apply update → Apply from ADB</strong> (no wipe needed):",
+        tipArb: "<strong>Firmware &amp; ARB notice</strong>: This ROM bundles ColorOS <code>16.0.10.500(CN01)</code> firmware with <code>xbl_config</code> <code>ARB = 1</code>. Flashing on an older <code>ARB = 0</code> device will permanently trigger ARB 1 (no downgrade to older ARB 0 firmware); devices already on <code>ARB = 1</code> are unaffected.",
         tipSwap: "Do not install third-party ZRAM/Swap modules (Android 17 native <code>mmd</code> is enabled).",
         tipFreezer: "Avoid third-party tombstone/freezer modules unless strictly needed (Android 17 native <code>cgroup v2</code> Freezer + per-app background restriction works out of the box).",
         tipRoot: "For Root modules, install <strong>BakaSU Manager</strong> and use the <strong>NoMount</strong> metamodule from Extras (mountless VFS). For Scene/Uperf global schedulers, set <code>persist.vendor.powerhal.disable=1</code> and reboot.",
@@ -502,6 +504,7 @@ fastboot reboot recovery</code></pre>
         step5: "刷完后选择 <strong>Reboot system now</strong> 开机。",
         upd1: "<strong>在线 OTA（推荐）</strong>：无需手动下载任何文件，直接在「<strong>设置 → 系统 → 系统更新</strong>」中免清数据升级。",
         upd2: "<strong>手动卡刷</strong>：只需下载最新的 <strong>ROM 完整包（.zip）</strong>，进 Recovery → <strong>Apply update → Apply from ADB</strong>（无需清数据）：",
+        tipArb: "<strong>固件与熔断（ARB）提示</strong>：本包随上游内置 ColorOS <code>16.0.10.500(CN01)</code> 固件，其中 <code>xbl_config</code> 防回滚版本为 <code>ARB = 1</code>；若设备当前仍为未熔断（<code>ARB = 0</code>）旧版系统，刷入后会不可逆触发熔断（无法降回旧版 <code>ARB = 0</code> 固件），已在 <code>ARB = 1</code> 的设备不受影响。",
         tipSwap: "请勿安装第三方 ZRAM/Swap 模块（系统已启用 Android 17 原生 <code>mmd</code>）。",
         tipFreezer: "非必要不安装第三方墓碑模块（Android 17 原生 <code>cgroup v2</code> Freezer 配合应用电池后台限制即可）。",
         tipRoot: "如需刷入 Root 模块，建议安装配套文件中的 <strong>BakaSU Manager</strong> 并推荐使用 <strong>NoMount</strong> 元模块（无挂载 VFS，更隐蔽）；如需使用 Scene/Uperf 全局调度，可设 <code>persist.vendor.powerhal.disable=1</code> 后重启。",
