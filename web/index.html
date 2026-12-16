@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelOS 17 — OnePlus Ace 6 (ktm) Downloads</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --border: #dde3ec;
+      --text: #1a1f29;
+      --muted: #5a6578;
+      --primary: #1a73e8;
+      --primary-hover: #155ec0;
+      --primary-soft: rgba(26, 115, 232, 0.1);
+      --ok: #137333;
+      --ok-soft: rgba(19, 115, 51, 0.1);
+      --warn-bg: #fef7e0;
+      --warn-border: #f5d47a;
+      --warn-text: #7a5200;
+      --code-bg: #eef2f7;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1116;
+        --surface: #161b22;
+        --surface-alt: #1e2530;
+        --border: #2a3342;
+        --text: #e6edf3;
+        --muted: #93a1b5;
+        --primary: #66a6ff;
+        --primary-hover: #82b8ff;
+        --primary-soft: rgba(102, 166, 255, 0.14);
+        --ok: #56d364;
+        --ok-soft: rgba(86, 211, 100, 0.14);
+        --warn-bg: rgba(210, 153, 34, 0.12);
+        --warn-border: rgba(210, 153, 34, 0.35);
+        --warn-text: #e3b341;
+        --code-bg: #0b0e14;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sync-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .meta-item {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 13px;
+    }
+    .meta-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+    .meta-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0a1019; }
+    }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .sha-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .file-row:hover { border-color: var(--primary); }
+    .file-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .file-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dl-pill {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+    }
+    .warn-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .warn-box li { margin-bottom: 5px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      color: var(--text);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.84em;
+    }
+    .cmd-line {
+      margin-top: 12px;
+    }
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .highlights li { margin-bottom: 6px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 26px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-group">
+        <h1>PixelOS 17 · OnePlus Ace 6</h1>
+        <p class="subtitle">Codename: <code>ktm</code> / <code>PLQ110</code> / <code>OP6113L1</code> · Snapdragon 8 Elite (SM8750)</p>
+      </div>
+      <div class="badges">
+        <span class="badge">Android 17</span>
+        <span class="badge ok">Virtual A/B OTA</span>
+        <span class="badge">Cloudflare R2 CDN</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>
+        <span>最新正式包（ROM）</span>
+        <span class="sync-tag" id="syncStatus">静态内置 v2</span>
+      </h2>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">文件名</span>
+          <span class="meta-val" id="romName">PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">文件大小</span>
+          <span class="meta-val" id="romSize">3.72 GiB</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">安全补丁</span>
+          <span class="meta-val" id="romPatch">2026-12-01</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">构建时间 (UTC+8)</span>
+          <span class="meta-val" id="romDate">2026-12-15 23:41</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" id="romDownloadBtn" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip">
+          下载完整刷机包
+        </a>
+        <a class="btn btn-secondary" id="romShaBtn" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip.sha256sum">
+          .sha256sum
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/pixelos-ktm/ota-info/blob/main/changelogs/ktm.md" target="_blank" rel="noopener">
+          完整更新日志 ↗
+        </a>
+      </div>
+
+      <div class="sha-box">
+        <span><strong>SHA-256:</strong> <span id="romSha">26ded5e7637ed4839d6f95538584bddabf17adc376442bfedc1df2e5b480483b</span></span>
+        <button class="copy-btn" onclick="copyText(document.getElementById('romSha').textContent, this)">复制</button>
+      </div>
+
+      <div class="sha-box cmd-line">
+        <span id="sideloadCmd">adb sideload PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</span>
+        <button class="copy-btn" onclick="copyText(document.getElementById('sideloadCmd').textContent, this)">复制命令</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>Fastboot 底包镜像（首次线刷 / 救砖用）</span>
+        <a class="sync-tag" href="/ktm/images/SHA256SUMS.txt" style="color:var(--primary);text-decoration:none;">SHA256SUMS.txt</a>
+      </h2>
+      <div class="grid-2">
+        <a class="file-row" href="/ktm/images/boot.img">
+          <div><div class="file-name">boot.img</div><div class="file-desc">GKI 6.6.164 内核（96 MB）</div></div>
+          <span class="dl-pill">下载</span>
+        </a>
+        <a class="file-row" href="/ktm/images/init_boot.img">
+          <div><div class="file-name">init_boot.img</div><div class="file-desc">Generic Ramdisk（8 MB）</div></div>
+          <span class="dl-pill">下载</span>
+        </a>
+        <a class="file-row" href="/ktm/images/vendor_boot.img">
+          <div><div class="file-name">vendor_boot.img</div><div class="file-desc">Vendor Ramdisk &amp; DTB（96 MB）</div></div>
+          <span class="dl-pill">下载</span>
+        </a>
+        <a class="file-row" href="/ktm/images/dtbo.img">
+          <div><div class="file-name">dtbo.img</div><div class="file-desc">Device Tree Overlay（24 MB）</div></div>
+          <span class="dl-pill">下载</span>
+        </a>
+        <a class="file-row" href="/ktm/images/recovery.img">
+          <div><div class="file-name">recovery.img</div><div class="file-desc">PixelOS Recovery（100 MB）</div></div>
+          <span class="dl-pill">下载</span>
+        </a>
+        <a class="file-row" href="/ktm/images/SHA256SUMS.txt">
+          <div><div class="file-name">SHA256SUMS.txt</div><div class="file-desc">全量包与 5 底包校验和</div></div>
+          <span class="dl-pill">查看</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>配套工具（与内核精确匹配）</span></h2>
+      <div class="grid-2">
+        <a class="file-row" href="/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk">
+          <div>
+            <div class="file-name">BakaSU Manager</div>
+            <div class="file-desc">v4.2.0-rc3 (ee6f4c6d) · APK v2 验签</div>
+          </div>
+          <span class="dl-pill">下载 APK</span>
+        </a>
+        <a class="file-row" href="/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip">
+          <div>
+            <div class="file-name">NoMount 元模块</div>
+            <div class="file-desc">v2.3.1-dev (d18aecb) · arm64 无挂载 VFS</div>
+          </div>
+          <span class="dl-pill">下载 ZIP</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>v2 核心特性一览</span></h2>
+      <ul class="highlights">
+        <li><strong>调度与图形</strong>：Lineage <code>libperfmgr</code> Power HAL + 5 套 ADPF PID/<code>uclamp</code> 动态控帧；SurfaceFlinger 升级 <strong>Skia Graphite Vulkan</strong> 合成器（含管线预编译缓存）；ART <code>oryon</code> + <code>runtime</code> HWCAP + 旗舰 Dalvik Heap（<code>512m/768m</code>）+ 核心 UI 全量 AOT。</li>
+        <li><strong>内存与存储</strong>：Android 17 原生 Rust <strong><code>mmd</code> 三层 ZRAM</strong>（75% 容量、<code>lz4</code> 主 + <code>zstd</code> 闲时自动重压 + 2 GiB 每日限额 1 GiB 加密回写）；<code>mTHP 64KB</code> + MGLRU <code>min_ttl_ms=1000</code> + <code>cgroup/system/memory.min=384 MiB</code>；全动态分区 <strong>EROFS</strong> + F2FS <code>atgc,gc_merge</code>。</li>
+        <li><strong>内核与硬件</strong>：标准 GKI <code>6.6.164</code>（<strong>Clang ThinLTO + AutoFDO + 链接期 MLGO</strong> + <strong>BORE 5.9.6</strong> + <strong>ADIOS</strong> + <strong>BBRv3 + FQ</strong> + BakaSU + SuSFS + BBG + NoMount + NTSync + AmneziaWG）；原厂 <code>ufcsd</code> 快充 + 硅碳电池真实 SOH/循环次数上报 + 首次开机 Monet 动态取色修复。</li>
+      </ul>
+    </section>
+
+    <div class="warn-box">
+      <strong>刷机与日常使用避坑提醒：</strong>
+      <ul>
+        <li><strong>请勿安装第三方 ZRAM / Swap 模块</strong>：系统已启用 Android 17 原生 <code>mmd</code> 三层 ZRAM 流水线，叠加 Swap 模块会抢占 <code>zram0</code> 导致异常。</li>
+        <li><strong>调度模块兼容</strong>：游戏玩家可直接搭配 <code>fas-rs</code>（无冲突）。如确需使用 Scene 全局调度或 Uperf，请执行 <code>su -c 'setprop persist.vendor.powerhal.disable 1'</code> 并重启，可让 <code>libperfmgr</code> 完整让位且保留双击亮屏。</li>
+        <li><strong>无缝在线更新</strong>：已刷入 v1 的用户可直接在「设置 → 系统 → 系统更新」中免清数据流式 Virtual A/B OTA 升级至 v2。</li>
+      </ul>
+    </div>
+
+    <footer>
+      PixelOS 17 for OnePlus Ace 6 (ktm) ·
+      <a href="https://github.com/pixelos-ktm" target="_blank" rel="noopener">GitHub Org</a> ·
+      <a href="https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json" target="_blank" rel="noopener">OTA JSON</a>
+    </footer>
+  </div>
+
+  <script>
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text.trim()).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "已复制";
+        setTimeout(() => (btn.textContent = prev), 1400);
+      });
+    }
+    function fmtBytes(b) {
+      if (!b) return "-";
+      const gib = b / (1024 ** 3);
+      return gib >= 1 ? gib.toFixed(2) + " GiB" : (b / (1024 ** 2)).toFixed(1) + " MiB";
+    }
+    function fmtTime(ts) {
+      if (!ts) return "-";
+      const d = new Date(ts * 1000);
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    (async () => {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
+        const res = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json?t=" + Math.floor(Date.now() / 60000), { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const data = await res.json();
+        const latest = data && data[0];
+        const file = latest && latest.files && latest.files[0];
+        if (!file) return;
+        document.getElementById("romName").textContent = file.filename;
+        document.getElementById("romSize").textContent = fmtBytes(file.size);
+        document.getElementById("romPatch").textContent = file.os_patch_level || "-";
+        document.getElementById("romDate").textContent = fmtTime(latest.datetime);
+        document.getElementById("romSha").textContent = file.sha256;
+        document.getElementById("romDownloadBtn").href = file.url;
+        document.getElementById("romShaBtn").href = file.url + ".sha256sum";
+        document.getElementById("sideloadCmd").textContent = "adb sideload " + file.filename;
+        document.getElementById("syncStatus").textContent = "已实时同步 OTA 索引";
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
