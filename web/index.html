@@ -596,9 +596,9 @@ fastboot reboot recovery</code></pre>
     applyLang();
 
     (async () => {
-      const bust = Math.floor(Date.now() / 60000);
+      const bust = Date.now();
       try {
-        const r = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json?t=" + bust);
+        const r = await fetch("/ktm/ota.json?t=" + bust, { cache: "no-store" });
         if (r.ok) {
           const j = await r.json();
           const b = j && j[0], f = b && b.files && b.files[0];
@@ -616,7 +616,7 @@ fastboot reboot recovery</code></pre>
         }
       } catch (_) {}
       try {
-        const r = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/changelogs/ktm.md?t=" + bust);
+        const r = await fetch("/ktm/changelog.md?t=" + bust, { cache: "no-store" });
         if (r.ok) {
           const md = await r.text();
           if (md.includes("## ")) document.getElementById("releaseNotes").innerHTML = renderMd(md);
