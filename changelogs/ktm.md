@@ -1,6 +1,6 @@
 # PixelOS 17 Changelog — OnePlus Ace 6 (`ktm` / `PLQ110`)
 
-## 2026-12-16 — v2 Major Performance & Stack Upgrade (`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL`)
+## 2026-12-15 (`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL`)
 
 ### Scheduling, Graphics & ART
 - **Lineage `libperfmgr` Power HAL + ADPF**: Migrated from legacy QTI Power HAL to `android.hardware.power-service.lineage-libperfmgr` with SM8750-calibrated `powerhint.json`, 5 ADPF PID + `uclamp` profiles (`DEFAULT`/`SF`/`HWUI`/`GAME`/`LOW_POWER`), `debug.hwui.use_hint_manager` & `debug.sf.enable_adpf_cpu_hint`, full SEPolicy `sys_nice`/`setsched` permissions, `power-ext-oplus` DT2W preserved, and `fas-rs` compatibility (`GAME` leaves CPU freq caps untouched). Added opt-out switch `persist.vendor.powerhal.disable=1` (reboot) for users who prefer third-party global schedulers (Scene/Uperf).

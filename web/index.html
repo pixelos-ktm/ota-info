@@ -489,12 +489,12 @@ fastboot reboot recovery</code></pre>
       }
     };
 
-    const FALLBACK_MD = `## 2026-12-16 — v2 (\`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL\`)
+    const FALLBACK_MD = `## 2026-12-15 (\`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL\`)
 - **Scheduling & Graphics**: Lineage \`libperfmgr\` Power HAL + ADPF (\`power-ext-oplus\` DT2W, \`fas-rs\` compatible, \`persist.vendor.powerhal.disable=1\` opt-out); SurfaceFlinger Skia Graphite Vulkan; ART \`oryon\` + \`runtime\` HWCAP + \`512m/768m\` Dalvik Heap + core UI \`speed\` AOT.
 - **Memory & Storage**: Android 17 Rust \`mmd\` 3-tier ZRAM (75%, \`lz4\` + \`zstd\` recomp + 2 GiB capped writeback); mTHP 64KB + MGLRU \`min_ttl_ms=1000\` + \`cgroup/system/memory.min=384 MiB\` + LMKD PSI calibration; full dynamic EROFS + F2FS \`atgc,gc_merge\` + UFS \`read_ahead_kb=128\`.
 - **Kernel & Connectivity**: GKI \`6.6.164\` with Clang ThinLTO + AutoFDO + MLGO + \`-mtune=oryon-1\`, BORE 5.9.6, ADIOS, BBRv3 + FQ, \`fs/susfs.c\` fix, Wi-Fi 7 hotspot, Monet first-boot fix.
 
-## 2026-12-14 — v1 (\`PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL\`)
+## 2026-12-14 (\`PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL\`)
 - Initial PixelOS 17 (Android 17) release for OnePlus Ace 6 (\`ktm\`).`;
 
     let currentLang = localStorage.getItem("ktm_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
