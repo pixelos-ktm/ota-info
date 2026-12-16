@@ -1,15 +1,15 @@
 [
     {
-        "datetime": 1797250878,
+        "datetime": 1797349289,
         "files": [
             {
-                "filename": "PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL.zip",
+                "filename": "PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip",
                 "os_patch_level": "2026-12-01",
                 "os_sdk_level": 37,
-                "sha256": "58d46a32f6a66d69cd8c03f3e75402aab874999d12bcd67d6c405a66e6b852e5",
-                "size": 3700922262,
-                "url": "https://downloads.sourceforge.net/project/pixelos-ktm/ktm/PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL.zip",
-                "ota_property_files": "payload_metadata.bin:4922:200499,payload.bin:4922:3700913916,payload_properties.txt:3700918896:156,apex_info.pb:2300:1542,care_map.pb:3889:986,metadata:69:691,metadata.pb:828:1424"
+                "sha256": "26ded5e7637ed4839d6f95538584bddabf17adc376442bfedc1df2e5b480483b",
+                "size": 3990007152,
+                "url": "https://929652.xyz/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip",
+                "ota_property_files": "payload_metadata.bin:4921:164261,payload.bin:4921:3989998807,payload_properties.txt:3990003786:156,apex_info.pb:2300:1542,care_map.pb:3889:985,metadata:69:691,metadata.pb:828:1424"
             }
         ],
         "version": "17.0"
