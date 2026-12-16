@@ -3,677 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixelOS 17 — OnePlus Ace 6 (ktm) Downloads</title>
+  <title>PixelOS 17 — ktm</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f9;
-      --border: #dde3ec;
-      --text: #1a1f29;
-      --muted: #5a6578;
-      --primary: #1a73e8;
-      --primary-hover: #155ec0;
-      --primary-soft: rgba(26, 115, 232, 0.1);
-      --ok: #137333;
-      --ok-soft: rgba(19, 115, 51, 0.1);
-      --warn-bg: #fef7e0;
-      --warn-border: #f5d47a;
-      --warn-text: #7a5200;
-      --code-bg: #eef2f7;
-      --radius: 16px;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --bg: #ffffff;
+      --fg: #111318;
+      --muted: #646b77;
+      --line: #e5e7eb;
+      --link: #0b57d0;
+      --code-bg: #f3f4f6;
+      --btn-bg: #111318;
+      --btn-fg: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0e1116;
-        --surface: #161b22;
-        --surface-alt: #1e2530;
-        --border: #2a3342;
-        --text: #e6edf3;
-        --muted: #93a1b5;
-        --primary: #66a6ff;
-        --primary-hover: #82b8ff;
-        --primary-soft: rgba(102, 166, 255, 0.14);
-        --ok: #56d364;
-        --ok-soft: rgba(86, 211, 100, 0.14);
-        --warn-bg: rgba(210, 153, 34, 0.12);
-        --warn-border: rgba(210, 153, 34, 0.35);
-        --warn-text: #e3b341;
-        --code-bg: #0b0e14;
-        --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        --bg: #0d1015;
+        --fg: #e5e7eb;
+        --muted: #8b949e;
+        --line: #21262d;
+        --link: #58a6ff;
+        --code-bg: #161b22;
+        --btn-bg: #e5e7eb;
+        --btn-fg: #0d1015;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
     }
-    .wrap {
-      max-width: 880px;
+    main {
+      max-width: 740px;
       margin: 0 auto;
-      padding: 28px 18px 56px;
+      padding: 40px 20px 64px;
     }
     header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 22px;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
-    .title-group h1 {
+    h1 {
       margin: 0;
-      font-size: 1.72rem;
-      letter-spacing: -0.02em;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .subtitle {
-      margin: 4px 0 0;
+    .sub {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 13px;
+      margin-left: 8px;
+      font-weight: 400;
     }
-    .header-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .badge.ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-    .lang-btn {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+    .lang {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 13px;
       cursor: pointer;
     }
-    .lang-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .lang:hover { color: var(--fg); }
+    section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
     }
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.1rem;
+    .rom-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .sync-tag {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .meta-item {
-      background: var(--surface-alt);
-      border-radius: 12px;
-      padding: 10px 13px;
-    }
-    .meta-label {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: block;
-    }
-    .meta-val {
-      font-size: 0.94rem;
+    .rom-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
       font-weight: 600;
       word-break: break-all;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
+    .rom-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.93rem;
-      font-weight: 600;
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
       text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
     }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    @media (prefers-color-scheme: dark) {
-      .btn-primary { color: #0a1019; }
-    }
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .sha-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
+    .btn:hover { opacity: 0.88; }
+    .sha {
+      margin-top: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 12px;
+      color: var(--muted);
       word-break: break-all;
     }
-    .copy-btn {
-      flex-shrink: 0;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+    .sha a, .sha button {
+      margin-left: 8px;
+      color: var(--link);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
       cursor: pointer;
     }
-    .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+    .sha a:hover, .sha button:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
     }
-    .file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid transparent;
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s ease;
+    td {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: baseline;
     }
-    .file-row:hover { border-color: var(--primary); }
-    .file-name { font-weight: 600; font-size: 0.92rem; }
-    .file-desc { font-size: 0.78rem; color: var(--muted); }
-    .dl-pill {
-      flex-shrink: 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .warn-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 0.88rem;
-      margin-bottom: 18px;
-    }
-    .warn-box ul { margin: 6px 0 0; padding-left: 18px; }
-    .warn-box li { margin-bottom: 5px; }
-    code {
+    tr:last-child td { border-bottom: none; }
+    td.name {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: var(--code-bg);
-      color: var(--text);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 0.84em;
+      font-size: 13px;
+      word-break: break-all;
     }
-    .cmd-line { margin-top: 10px; }
-    .notes-body {
-      font-size: 0.89rem;
+    td.size {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      padding-left: 16px;
     }
-    .notes-body h3 {
-      margin: 16px 0 8px;
-      font-size: 1rem;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .notes h3 {
+      margin: 18px 0 6px;
+      font-size: 14px;
+      font-weight: 600;
     }
-    .notes-body h3:first-child {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
+    .notes h3:first-child { margin-top: 0; }
+    .notes h4 {
+      margin: 12px 0 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
     }
-    .notes-body h4 {
-      margin: 11px 0 5px;
-      font-size: 0.9rem;
-      color: var(--primary);
-    }
-    .notes-body ul {
+    .notes ul {
       margin: 4px 0 8px;
       padding-left: 18px;
     }
-    .notes-body li {
-      margin-bottom: 5px;
+    .notes li {
+      margin-bottom: 4px;
       word-break: break-word;
     }
-    .notes-body a {
-      color: var(--primary);
-      text-decoration: none;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 1px 4px;
+      border-radius: 3px;
     }
-    .notes-body a:hover { text-decoration: underline; }
     footer {
-      text-align: center;
+      margin-top: 12px;
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 24px;
+      font-size: 12px;
     }
-    footer a { color: var(--primary); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--fg); }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main>
     <header>
-      <div class="title-group">
-        <h1>PixelOS 17 · OnePlus Ace 6</h1>
-        <p class="subtitle">Codename: <code>ktm</code> / <code>PLQ110</code> / <code>OP6113L1</code> · Snapdragon 8 Elite (SM8750)</p>
-      </div>
-      <div class="header-right">
-        <span class="badge">Android 17</span>
-        <span class="badge ok">Virtual A/B OTA</span>
-        <button class="lang-btn" id="langToggle" onclick="toggleLang()">中文</button>
-      </div>
+      <h1>PixelOS 17<span class="sub">OnePlus Ace 6 · ktm</span></h1>
+      <button class="lang" id="langBtn" onclick="toggleLang()">中文</button>
     </header>
 
-    <section class="card">
-      <h2>
-        <span data-i18n="latestBuild">Latest Build (ROM)</span>
-        <span class="sync-tag" id="syncStatus"></span>
-      </h2>
-
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span class="meta-label" data-i18n="fileName">Filename</span>
-          <span class="meta-val" id="romName">PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</span>
+    <section>
+      <h2 data-i18n="latest">Latest Build</h2>
+      <div class="rom-top">
+        <div>
+          <div class="rom-name" id="romName">PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</div>
+          <div class="rom-meta" id="romMeta">3.72 GiB · SPL 2026-12-01 · 2026-12-15 23:41</div>
         </div>
-        <div class="meta-item">
-          <span class="meta-label" data-i18n="fileSize">Size</span>
-          <span class="meta-val" id="romSize">3.72 GiB</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label" data-i18n="secPatch">Security Patch</span>
-          <span class="meta-val" id="romPatch">2026-12-01</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-label" data-i18n="buildTime">Build Time</span>
-          <span class="meta-val" id="romDate">2026-12-15 23:41</span>
-        </div>
+        <a class="btn" id="romBtn" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip" data-i18n="download">Download</a>
       </div>
-
-      <div class="actions">
-        <a class="btn btn-primary" id="romDownloadBtn" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip" data-i18n="downloadRom">
-          Download Full ROM
-        </a>
-        <a class="btn btn-secondary" id="romShaBtn" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip.sha256sum">
-          .sha256sum
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/pixelos-ktm/ota-info/blob/main/changelogs/ktm.md" target="_blank" rel="noopener" data-i18n="githubNotes">
-          GitHub Changelog ↗
-        </a>
-      </div>
-
-      <div class="sha-box">
-        <span><strong>SHA-256:</strong> <span id="romSha">26ded5e7637ed4839d6f95538584bddabf17adc376442bfedc1df2e5b480483b</span></span>
-        <button class="copy-btn" data-i18n="copy" onclick="copyText(document.getElementById('romSha').textContent, this)">Copy</button>
-      </div>
-
-      <div class="sha-box cmd-line">
-        <span id="sideloadCmd">adb sideload PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip</span>
-        <button class="copy-btn" data-i18n="copyCmd" onclick="copyText(document.getElementById('sideloadCmd').textContent, this)">Copy Cmd</button>
+      <div class="sha">
+        sha256: <span id="romSha">26ded5e7637ed4839d6f95538584bddabf17adc376442bfedc1df2e5b480483b</span>
+        <button id="copyBtn" onclick="copySha()" data-i18n="copy">copy</button>
+        <a id="shaLink" href="/ktm/PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL.zip.sha256sum">.sha256sum</a>
       </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <span data-i18n="fastbootTitle">Fastboot Images (Initial Flash / Recovery)</span>
-        <a class="sync-tag" href="/ktm/images/SHA256SUMS.txt" style="color:var(--primary);text-decoration:none;">SHA256SUMS.txt</a>
-      </h2>
-      <div class="grid-2">
-        <a class="file-row" href="/ktm/images/boot.img">
-          <div><div class="file-name">boot.img</div><div class="file-desc" data-i18n="imgBoot">GKI 6.6.164 Kernel (96 MB)</div></div>
-          <span class="dl-pill" data-i18n="dl">Download</span>
-        </a>
-        <a class="file-row" href="/ktm/images/init_boot.img">
-          <div><div class="file-name">init_boot.img</div><div class="file-desc" data-i18n="imgInitBoot">Generic Ramdisk (8 MB)</div></div>
-          <span class="dl-pill" data-i18n="dl">Download</span>
-        </a>
-        <a class="file-row" href="/ktm/images/vendor_boot.img">
-          <div><div class="file-name">vendor_boot.img</div><div class="file-desc" data-i18n="imgVendorBoot">Vendor Ramdisk &amp; DTB (96 MB)</div></div>
-          <span class="dl-pill" data-i18n="dl">Download</span>
-        </a>
-        <a class="file-row" href="/ktm/images/dtbo.img">
-          <div><div class="file-name">dtbo.img</div><div class="file-desc" data-i18n="imgDtbo">Device Tree Overlay (24 MB)</div></div>
-          <span class="dl-pill" data-i18n="dl">Download</span>
-        </a>
-        <a class="file-row" href="/ktm/images/recovery.img">
-          <div><div class="file-name">recovery.img</div><div class="file-desc" data-i18n="imgRecovery">PixelOS Recovery (100 MB)</div></div>
-          <span class="dl-pill" data-i18n="dl">Download</span>
-        </a>
-        <a class="file-row" href="/ktm/images/SHA256SUMS.txt">
-          <div><div class="file-name">SHA256SUMS.txt</div><div class="file-desc" data-i18n="imgSums">Checksums for ROM &amp; all 5 images</div></div>
-          <span class="dl-pill" data-i18n="view">View</span>
-        </a>
-      </div>
+    <section>
+      <h2 data-i18n="images">Fastboot Images</h2>
+      <table>
+        <tr><td class="name"><a href="/ktm/images/boot.img">boot.img</a></td><td class="size">96 MiB</td></tr>
+        <tr><td class="name"><a href="/ktm/images/init_boot.img">init_boot.img</a></td><td class="size">8 MiB</td></tr>
+        <tr><td class="name"><a href="/ktm/images/vendor_boot.img">vendor_boot.img</a></td><td class="size">96 MiB</td></tr>
+        <tr><td class="name"><a href="/ktm/images/dtbo.img">dtbo.img</a></td><td class="size">24 MiB</td></tr>
+        <tr><td class="name"><a href="/ktm/images/recovery.img">recovery.img</a></td><td class="size">100 MiB</td></tr>
+        <tr><td class="name"><a href="/ktm/images/SHA256SUMS.txt">SHA256SUMS.txt</a></td><td class="size">checksums</td></tr>
+      </table>
     </section>
 
-    <section class="card">
-      <h2><span data-i18n="companionsTitle">Matching Companion Packages</span></h2>
-      <div class="grid-2">
-        <a class="file-row" href="/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk">
-          <div>
-            <div class="file-name">BakaSU Manager</div>
-            <div class="file-desc" data-i18n="bakasuDesc">v4.2.0-rc3 (ee6f4c6d) · APK v2 verified</div>
-          </div>
-          <span class="dl-pill" data-i18n="dlApk">Download APK</span>
-        </a>
-        <a class="file-row" href="/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip">
-          <div>
-            <div class="file-name">NoMount Metamodule</div>
-            <div class="file-desc" data-i18n="nomountDesc">v2.3.1-dev (d18aecb) · arm64 mountless VFS</div>
-          </div>
-          <span class="dl-pill" data-i18n="dlZip">Download ZIP</span>
-        </a>
-      </div>
+    <section>
+      <h2 data-i18n="extras">Extras</h2>
+      <table>
+        <tr>
+          <td class="name"><a href="/ktm/bakasu-manager/BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk">BakaSU_v4.2.0-rc3_35308-arm64-v8a-release_ee6f4c6d.apk</a></td>
+          <td class="size">10.0 MiB</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="/ktm/nomount-module/NoMount-v2.3.1-dev-d18aecb-860-arm64.zip">NoMount-v2.3.1-dev-d18aecb-860-arm64.zip</a></td>
+          <td class="size">84 KiB</td>
+        </tr>
+      </table>
     </section>
 
-    <div class="warn-box">
-      <strong data-i18n="notesTitle">Important Notes:</strong>
-      <ul>
-        <li data-i18n-html="noteSwap"><strong>Do NOT install third-party ZRAM / Swap modules</strong> — Android 17 native <code>mmd</code> 3-tier ZRAM is active by default and will conflict with external swap modules.</li>
-        <li data-i18n-html="noteSched"><strong>Third-party schedulers</strong>: <code>fas-rs</code> works out of the box. If you use Scene global scheduler / Uperf, run <code>su -c 'setprop persist.vendor.powerhal.disable 1'</code> and reboot so <code>libperfmgr</code> yields cleanly while preserving DT2W.</li>
-        <li data-i18n-html="noteOta"><strong>Seamless OTA</strong>: Existing builds signed with the same keys can upgrade directly via <em>Settings → System → System update</em> without wiping data.</li>
-      </ul>
-    </div>
-
-    <section class="card">
-      <h2>
-        <span data-i18n="releaseNotesTitle">Release Notes</span>
-        <span class="sync-tag" id="notesStatus"></span>
-      </h2>
-      <div class="notes-body" id="releaseNotes"></div>
+    <section>
+      <h2 data-i18n="notes">Release Notes</h2>
+      <div class="notes" id="notes"></div>
     </section>
 
     <footer>
-      PixelOS 17 for OnePlus Ace 6 (ktm) ·
-      <a href="https://github.com/pixelos-ktm" target="_blank" rel="noopener">GitHub Org</a> ·
-      <a href="https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json" target="_blank" rel="noopener">OTA JSON</a>
+      <a href="https://github.com/pixelos-ktm" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json" target="_blank" rel="noopener">ktm.json</a> ·
+      <a href="https://github.com/pixelos-ktm/ota-info/blob/main/changelogs/ktm.md" target="_blank" rel="noopener">changelogs/ktm.md</a>
     </footer>
-  </div>
+  </main>
 
   <script>
     const I18N = {
-      en: {
-        toggle: "中文",
-        latestBuild: "Latest Build (ROM)",
-        fileName: "Filename",
-        fileSize: "Size",
-        secPatch: "Security Patch",
-        buildTime: "Build Time",
-        downloadRom: "Download Full ROM",
-        githubNotes: "GitHub Changelog ↗",
-        copy: "Copy",
-        copyCmd: "Copy Cmd",
-        copied: "Copied",
-        fastbootTitle: "Fastboot Images (Initial Flash / Recovery)",
-        imgBoot: "GKI 6.6.164 Kernel (96 MB)",
-        imgInitBoot: "Generic Ramdisk (8 MB)",
-        imgVendorBoot: "Vendor Ramdisk & DTB (96 MB)",
-        imgDtbo: "Device Tree Overlay (24 MB)",
-        imgRecovery: "PixelOS Recovery (100 MB)",
-        imgSums: "Checksums for ROM & all 5 images",
-        dl: "Download",
-        view: "View",
-        companionsTitle: "Matching Companion Packages",
-        bakasuDesc: "v4.2.0-rc3 (ee6f4c6d) · APK v2 verified",
-        nomountDesc: "v2.3.1-dev (d18aecb) · arm64 mountless VFS",
-        dlApk: "Download APK",
-        dlZip: "Download ZIP",
-        notesTitle: "Important Notes:",
-        noteSwap: "<strong>Do NOT install third-party ZRAM / Swap modules</strong> — Android 17 native <code>mmd</code> 3-tier ZRAM is active by default and will conflict with external swap modules.",
-        noteSched: "<strong>Third-party schedulers</strong>: <code>fas-rs</code> works out of the box. If you use Scene global scheduler / Uperf, run <code>su -c 'setprop persist.vendor.powerhal.disable 1'</code> and reboot so <code>libperfmgr</code> yields cleanly while preserving DT2W.",
-        noteOta: "<strong>Seamless OTA</strong>: Existing builds signed with the same keys can upgrade directly via <em>Settings → System → System update</em> without wiping data.",
-        releaseNotesTitle: "Release Notes",
-        syncedOta: "Synced with OTA feed",
-        cachedOta: "Built-in fallback",
-        syncedNotes: "Synced with changelogs/ktm.md",
-        cachedNotes: "Built-in fallback"
-      },
-      zh: {
-        toggle: "EN",
-        latestBuild: "最新正式包（ROM）",
-        fileName: "文件名",
-        fileSize: "文件大小",
-        secPatch: "安全补丁",
-        buildTime: "构建时间",
-        downloadRom: "下载完整刷机包",
-        githubNotes: "GitHub 完整日志 ↗",
-        copy: "复制",
-        copyCmd: "复制命令",
-        copied: "已复制",
-        fastbootTitle: "Fastboot 底包镜像（首次线刷 / 救砖）",
-        imgBoot: "GKI 6.6.164 内核（96 MB）",
-        imgInitBoot: "Generic Ramdisk（8 MB）",
-        imgVendorBoot: "Vendor Ramdisk & DTB（96 MB）",
-        imgDtbo: "Device Tree Overlay（24 MB）",
-        imgRecovery: "PixelOS Recovery（100 MB）",
-        imgSums: "主包与 5 个底包 SHA-256 校验和",
-        dl: "下载",
-        view: "查看",
-        companionsTitle: "配套工具（与内核精确匹配）",
-        bakasuDesc: "v4.2.0-rc3 (ee6f4c6d) · APK v2 密码学验签",
-        nomountDesc: "v2.3.1-dev (d18aecb) · arm64 无挂载 VFS 模块",
-        dlApk: "下载 APK",
-        dlZip: "下载 ZIP",
-        notesTitle: "刷机与日常使用提醒：",
-        noteSwap: "<strong>请勿安装第三方 ZRAM / Swap 模块</strong>：系统已启用 Android 17 原生 <code>mmd</code> 三层 ZRAM 流水线，叠加 Swap 模块会抢占 <code>zram0</code> 导致冲突。",
-        noteSched: "<strong>调度模块兼容</strong>：游戏可直接搭配 <code>fas-rs</code>（无冲突）。如确需使用 Scene 全局调度或 Uperf，请执行 <code>su -c 'setprop persist.vendor.powerhal.disable 1'</code> 并重启，可让 <code>libperfmgr</code> 完整让位且保留双击亮屏。",
-        noteOta: "<strong>无缝在线更新</strong>：同签名旧版本可直接在「设置 → 系统 → 系统更新」中免清数据流式 Virtual A/B OTA 升级。",
-        releaseNotesTitle: "版本升级日志（Release Notes）",
-        syncedOta: "已实时同步 OTA 索引",
-        cachedOta: "内置最新快照",
-        syncedNotes: "已实时同步 changelogs/ktm.md",
-        cachedNotes: "内置最新快照"
-      }
+      en: { toggle: "中文", latest: "Latest Build", download: "Download", copy: "copy", copied: "copied", images: "Fastboot Images", extras: "Extras", notes: "Release Notes" },
+      zh: { toggle: "EN", latest: "最新版本", download: "下载 ROM", copy: "复制", copied: "已复制", images: "Fastboot 镜像", extras: "配套文件", notes: "更新日志" }
     };
 
-    const FALLBACK_MD = `## 2026-12-16 — v2 Major Performance & Stack Upgrade (\`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL\`)
+    const FALLBACK_MD = `## 2026-12-16 — v2 (\`PixelOS_ktm-17.0-20261215-1542-UNOFFICIAL\`)
+- Lineage \`libperfmgr\` Power HAL + ADPF (\`powerhint.json\`, \`power-ext-oplus\` DT2W, \`persist.vendor.powerhal.disable=1\` opt-out)
+- SurfaceFlinger Skia Graphite Vulkan RenderEngine
+- ART \`oryon\` + \`dalvik.vm.isa.arm64.features=runtime\`, Dalvik Heap \`512m/768m\`, full \`speed\` AOT for Launcher/Settings/SystemUI
+- Android 17 Rust \`mmd\` 3-tier ZRAM (75%, \`lz4\` + \`zstd\` recomp + 2 GiB capped writeback), mTHP 64KB, MGLRU \`min_ttl_ms=1000\`, \`cgroup/system/memory.min=384 MiB\`, LMKD PSI calibration
+- Full dynamic EROFS (\`lz4hc,9\` + dedup), F2FS \`atgc,gc_merge\`, UFS \`read_ahead_kb=128\`
+- GKI \`6.6.164\` built with ThinLTO + AutoFDO + MLGO + \`-mtune=oryon-1\`, BORE 5.9.6, ADIOS, BBRv3 + FQ, \`fs/susfs.c\` fix, Wi-Fi 7 hotspot, Monet first-boot fix
+- Note: Do not install third-party ZRAM/Swap modules. For Scene/Uperf, set \`persist.vendor.powerhal.disable=1\` and reboot.
 
-### Scheduling, Graphics & ART
-- **Lineage \`libperfmgr\` Power HAL + ADPF**: Migrated from legacy QTI Power HAL to \`android.hardware.power-service.lineage-libperfmgr\` with SM8750-calibrated \`powerhint.json\`, 5 ADPF PID + \`uclamp\` profiles, full SEPolicy \`sys_nice\`/\`setsched\` permissions, \`power-ext-oplus\` DT2W preserved, \`fas-rs\` compatibility, and \`persist.vendor.powerhal.disable=1\` opt-out switch.
-- **SurfaceFlinger Skia Graphite (Vulkan)**: Upgraded RenderEngine from legacy GLES Ganesh to Android 17 Skia Graphite Vulkan with precompiled pipeline disk cache.
-- **ART Oryon & Flagship Heap**: Enabled \`TARGET_CPU_VARIANT := oryon\` + \`dalvik.vm.isa.arm64.features=runtime\`, upgraded Dalvik Heap (\`24m / 512m / 768m / 48m\`), tuned 6+2 Oryon \`dex2oat\` affinity, and full \`speed\` AOT preopt for \`NexusLauncherRelease\`, \`Settings\`, and \`SystemUI\`.
-- **Background \`cpuset\` & PinnerService**: Tightened \`background\` (\`0-1\`) and \`system-background\` (\`0-1,4-5\`); fixed \`config_pinnerHomePinBytes\` (\`6MB → 60MB\`).
+## 2026-12-14 — v1 (\`PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL\`)
+- Initial PixelOS 17 (Android 17) release for OnePlus Ace 6 (\`ktm\`)`;
 
-### Memory, Storage & Filesystems
-- **Android 17 Rust \`mmd\` 3-Tier ZRAM Pipeline**: 75% RAM size, \`lz4\` primary + idle \`zstd\` recompression + 2 GiB encrypted Writeback capped at 1 GiB/day (\`vm.page-cluster=0\`).
-- **mTHP (\`contpte\` 64KB) + MGLRU + Cgroup v2 + LMKD PSI**: \`hugepages-64kB=always\`, \`min_ttl_ms=1000\`, \`/sys/fs/cgroup/system/memory.min=384 MiB\`, calibrated \`ro.lmk.*\` PSI thresholds.
-- **Full Dynamic EROFS + F2FS \`atgc,gc_merge\` + UFS Read-Ahead**: Compressed \`erofs\` (\`lz4hc,9\` + block deduplication) on \`system\`/\`system_ext\`/\`product\`, \`atgc,gc_merge\` on \`/data\`, post-boot UFS \`read_ahead_kb=128\`.
-
-### Kernel (\`6.6.164-android15-8-g2d6daf0b0524\`) & Connectivity
-- Built with **Clang ThinLTO + AutoFDO** + link-time **MLGO** + \`-mtune=oryon-1\`; **BORE 5.9.6**, **ADIOS** default I/O, **BBRv3 + FQ** defaults, \`fs/susfs.c\` ADB socket hiding fix.
-- Enabled Wi-Fi 7 (\`802.11be\`) hotspot and fixed Clean Flash first-boot Monet dynamic wallpaper color extraction.
-
-## 2026-12-14 — Initial Release (\`PixelOS_ktm-17.0-20261214-1221-UNOFFICIAL\`)
-- Clean upstream PixelOS 17 (Android 17, \`2026-12-01\` SPL) + LineageOS 24.0 SM8750 device trees
-- Full VoLTE / 5G NR SA VoNR, stock ColorOS 16 \`ufcsd\` fast-charge daemon, OPLUS Health HAL SOH reporting, stock OPLUS Face Unlock & Ultrasonic UDFPS, native streaming Virtual A/B OTA`;
-
-    let currentLang = (localStorage.getItem("pixelos_ktm_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"));
-    let otaSynced = false;
-    let notesSynced = false;
+    let lang = localStorage.getItem("ktm_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
 
     function applyLang() {
-      const dict = I18N[currentLang] || I18N.en;
-      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-      document.getElementById("langToggle").textContent = dict.toggle;
+      const d = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langBtn").textContent = d.toggle;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.getAttribute("data-i18n");
-        if (dict[k]) el.textContent = dict[k];
+        if (d[k]) el.textContent = d[k];
       });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => {
-        const k = el.getAttribute("data-i18n-html");
-        if (dict[k]) el.innerHTML = dict[k];
-      });
-      document.getElementById("syncStatus").textContent = otaSynced ? dict.syncedOta : dict.cachedOta;
-      document.getElementById("notesStatus").textContent = notesSynced ? dict.syncedNotes : dict.cachedNotes;
     }
 
     function toggleLang() {
-      currentLang = currentLang === "zh" ? "en" : "zh";
-      localStorage.setItem("pixelos_ktm_lang", currentLang);
+      lang = lang === "zh" ? "en" : "zh";
+      localStorage.setItem("ktm_lang", lang);
       applyLang();
     }
 
-    function copyText(text, btn) {
-      const dict = I18N[currentLang] || I18N.en;
-      navigator.clipboard.writeText(text.trim()).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = dict.copied;
-        setTimeout(() => (btn.textContent = prev), 1400);
+    function copySha() {
+      const btn = document.getElementById("copyBtn");
+      const d = I18N[lang] || I18N.en;
+      navigator.clipboard.writeText(document.getElementById("romSha").textContent.trim()).then(() => {
+        btn.textContent = d.copied;
+        setTimeout(() => (btn.textContent = d.copy), 1200);
       });
     }
 
-    function fmtBytes(b) {
-      if (!b) return "-";
+    function fmtSize(b) {
       const gib = b / (1024 ** 3);
       return gib >= 1 ? gib.toFixed(2) + " GiB" : (b / (1024 ** 2)).toFixed(1) + " MiB";
     }
 
     function fmtTime(ts) {
-      if (!ts) return "-";
-      const d = new Date(ts * 1000);
-      const pad = n => String(n).padStart(2, "0");
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      const d = new Date(ts * 1000), p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
 
-    function escHtml(s) {
+    function esc(s) {
       return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function fmtInline(s) {
-      return escHtml(s)
+    function inline(s) {
+      return esc(s)
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
     }
 
-    function renderMarkdown(md) {
-      const lines = md.split(/\r?\n/);
-      let out = [];
-      let inList = false;
-      const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
-      for (const raw of lines) {
-        const line = raw.trim();
-        if (!line || line === "---" || line.startsWith("# ")) {
-          closeList();
-          continue;
-        }
-        if (line.startsWith("## ")) {
-          closeList();
-          out.push("<h3>" + fmtInline(line.slice(3)) + "</h3>");
-        } else if (line.startsWith("### ")) {
-          closeList();
-          out.push("<h4>" + fmtInline(line.slice(4)) + "</h4>");
-        } else if (line.startsWith("- ")) {
-          if (!inList) { out.push("<ul>"); inList = true; }
-          out.push("<li>" + fmtInline(line.slice(2)) + "</li>");
-        } else {
-          closeList();
-          out.push("<p>" + fmtInline(line) + "</p>");
-        }
+    function renderMd(md) {
+      const out = [];
+      let ul = false;
+      const close = () => { if (ul) { out.push("</ul>"); ul = false; } };
+      for (const raw of md.split(/\r?\n/)) {
+        const l = raw.trim();
+        if (!l || l === "---" || l.startsWith("# ")) { close(); continue; }
+        if (l.startsWith("## ")) { close(); out.push("<h3>" + inline(l.slice(3)) + "</h3>"); }
+        else if (l.startsWith("### ")) { close(); out.push("<h4>" + inline(l.slice(4)) + "</h4>"); }
+        else if (l.startsWith("- ")) { if (!ul) { out.push("<ul>"); ul = true; } out.push("<li>" + inline(l.slice(2)) + "</li>"); }
+        else { close(); out.push("<p>" + inline(l) + "</p>"); }
       }
-      closeList();
+      close();
       return out.join("\n");
     }
 
-    document.getElementById("releaseNotes").innerHTML = renderMarkdown(FALLBACK_MD);
+    document.getElementById("notes").innerHTML = renderMd(FALLBACK_MD);
     applyLang();
 
     (async () => {
-      const cacheBust = Math.floor(Date.now() / 60000);
+      const bust = Math.floor(Date.now() / 60000);
       try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 3500);
-        const res = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json?t=" + cacheBust, { signal: ctrl.signal });
-        clearTimeout(t);
-        if (res.ok) {
-          const data = await res.json();
-          const latest = data && data[0];
-          const file = latest && latest.files && latest.files[0];
-          if (file) {
-            document.getElementById("romName").textContent = file.filename;
-            document.getElementById("romSize").textContent = fmtBytes(file.size);
-            document.getElementById("romPatch").textContent = file.os_patch_level || "-";
-            document.getElementById("romDate").textContent = fmtTime(latest.datetime);
-            document.getElementById("romSha").textContent = file.sha256;
-            document.getElementById("romDownloadBtn").href = file.url;
-            document.getElementById("romShaBtn").href = file.url + ".sha256sum";
-            document.getElementById("sideloadCmd").textContent = "adb sideload " + file.filename;
-            otaSynced = true;
-            applyLang();
+        const r = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/ktm.json?t=" + bust);
+        if (r.ok) {
+          const j = await r.json();
+          const b = j && j[0], f = b && b.files && b.files[0];
+          if (f) {
+            document.getElementById("romName").textContent = f.filename;
+            document.getElementById("romMeta").textContent = `${fmtSize(f.size)} · SPL ${f.os_patch_level} · ${fmtTime(b.datetime)}`;
+            document.getElementById("romBtn").href = f.url;
+            document.getElementById("romSha").textContent = f.sha256;
+            document.getElementById("shaLink").href = f.url + ".sha256sum";
           }
         }
       } catch (_) {}
-
       try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 3500);
-        const res = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/changelogs/ktm.md?t=" + cacheBust, { signal: ctrl.signal });
-        clearTimeout(t);
-        if (res.ok) {
-          const md = await res.text();
-          if (md.includes("## ")) {
-            document.getElementById("releaseNotes").innerHTML = renderMarkdown(md);
-            notesSynced = true;
-            applyLang();
-          }
+        const r = await fetch("https://raw.githubusercontent.com/pixelos-ktm/ota-info/main/changelogs/ktm.md?t=" + bust);
+        if (r.ok) {
+          const md = await r.text();
+          if (md.includes("## ")) document.getElementById("notes").innerHTML = renderMd(md);
         }
       } catch (_) {}
     })();
